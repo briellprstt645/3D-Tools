@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151e">
+    <meta name="description" content="Ubah gambar PNG, JPG, atau WebP menjadi model 3D dan unduh sebagai GLB atau STL.">
+    <title>3D-Tools — Convert PNG to 3D</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="3D-Tools home">
+          <span class="brand-mark">3D</span>
+          <span><strong>3D-Tools</strong><small>PNG TO 3D</small></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="privacy-note"><span class="privacy-dot"></span> Diproses di browser Anda</span>
+          <a class="github-link" href="https://github.com/briellprstt645/3D-Tools" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel editor-panel" aria-label="Pengaturan model">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STUDIO</p>
+              <h1>Convert PNG to 3D</h1>
+            </div>
+            <span class="step-badge">01 / 03</span>
+          </div>
+
+          <section class="control-section">
+            <div class="section-title"><h2>Gambar sumber</h2><span id="file-size">Belum ada file</span></div>
+            <button id="upload-zone" class="upload-zone" type="button">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong id="upload-title">Pilih atau letakkan gambar</strong>
+              <span id="upload-caption">PNG, JPG, WebP · maksimal 15 MB</span>
+            </button>
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div id="file-preview" class="file-preview" hidden>
+              <img id="source-preview" alt="Pratinjau gambar sumber">
+              <div><strong id="source-name"></strong><span id="source-dimensions"></span></div>
+              <button id="remove-image" class="icon-button" type="button" aria-label="Hapus gambar">×</button>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><h2>Geometri</h2><span class="section-index">01</span></div>
+            <label class="toggle-row" for="remove-background">
+              <span><strong>Hapus latar di tepi</strong><small>Untuk gambar dengan latar polos</small></span>
+              <input id="remove-background" type="checkbox" checked>
+              <span class="toggle-track" aria-hidden="true"></span>
+            </label>
+            <label class="range-field" for="threshold">
+              <span><span>Ambang transparansi</span><output id="threshold-value">12</output></span>
+              <input id="threshold" type="range" min="1" max="96" value="12">
+            </label>
+            <label class="range-field" for="depth">
+              <span><span>Kedalaman ekstrusi</span><output id="depth-value">0.35</output></span>
+              <input id="depth" type="range" min="10" max="120" value="35">
+            </label>
+            <label class="range-field" for="bevel">
+              <span><span>Bevel tepi</span><output id="bevel-value">0.02</output></span>
+              <input id="bevel" type="range" min="0" max="12" value="2">
+            </label>
+            <label class="color-field" for="side-color">
+              <span><strong>Warna sisi</strong><small>Permukaan samping model</small></span>
+              <input id="side-color" type="color" value="#d9c8a5">
+            </label>
+          </section>
+
+          <section class="control-section format-section">
+            <div class="section-title"><h2>Ekspor model</h2><span class="section-index">02</span></div>
+            <label class="select-field" for="export-format">
+              <span>Format file</span>
+              <select id="export-format">
+                <option value="glb">GLB — model dan tekstur</option>
+                <option value="stl">STL — geometri cetak 3D</option>
+              </select>
+            </label>
+            <button id="download-button" class="primary-button" type="button" disabled>
+              <span aria-hidden="true">↓</span> Unduh model
+            </button>
+            <p class="fine-print">GLB mempertahankan tekstur gambar. STL hanya menyimpan geometri.</p>
+          </section>
+
+          <div id="status" class="status" role="status" aria-live="polite">Unggah gambar untuk mulai membuat model.</div>
+          <footer class="panel-footer">Non-komersial · lihat ketentuan di README</footer>
+        </aside>
+
+        <section class="preview-panel" aria-label="Pratinjau 3D">
+          <div class="preview-toolbar">
+            <div class="preview-title"><span class="live-indicator"></span><strong>Pratinjau 3D</strong><span id="model-state">Menunggu gambar</span></div>
+            <div class="preview-tools">
+              <button id="reset-view" class="toolbar-button" type="button" title="Reset tampilan">Reset tampilan</button>
+              <button id="rebuild-button" class="toolbar-button" type="button" disabled title="Bangun ulang model">Bangun ulang</button>
+            </div>
+          </div>
+          <div id="viewport" class="viewport">
+            <canvas id="scene-canvas" aria-label="Model 3D interaktif"></canvas>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">◇</span>
+              <strong>Model Anda tampil di sini</strong>
+              <span>Unggah gambar untuk melihat pratinjau interaktif</span>
+            </div>
+            <div id="loading-state" class="loading-state" hidden><span class="spinner"></span><span>Membangun model…</span></div>
+            <div class="viewport-hint"><span>Drag untuk memutar</span><i></i><span>Scroll untuk zoom</span></div>
+          </div>
+          <div class="stats-bar">
+            <div><span class="stat-label">POLYGON</span><strong id="triangle-count">—</strong></div>
+            <div><span class="stat-label">UKURAN</span><strong id="model-size">—</strong></div>
+            <div><span class="stat-label">BAGIAN</span><strong id="shape-count">—</strong></div>
+            <div class="stats-note"><span class="privacy-dot"></span> File tidak diunggah ke server</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

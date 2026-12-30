@@ -73,3 +73,7 @@ Proyek ini **hanya untuk penggunaan nonkomersial**. Dilarang menjual, memberikan
 ```sh
 npm test
 ```
+
+## Coba langsung
+
+Ingin mencoba tanpa memasang apa pun? Kunjungi web saya di [familiacommunity.my.id](https://familiacommunity.my.id) dan gunakan alat ini langsung dari browser Anda.

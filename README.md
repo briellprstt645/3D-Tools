@@ -1,41 +1,41 @@
-# 3D-Tools · Convert PNG to 3D
+# 3D-Tools · Ubah PNG Menjadi 3D
 
-A browser-based tool for turning a transparent logo or simple image into an extruded 3D model. The conversion runs locally in your browser; images are not sent to an application server.
+Alat berbasis browser untuk mengubah logo transparan atau gambar sederhana menjadi model 3D dengan cara ekstrusi (memberi ketebalan pada bentuk datar). Konversi berjalan di browser Anda, sehingga gambar tidak dikirim ke server aplikasi.
 
-![3D-Tools Convert PNG to 3D preview](docs/preview.jpg)
+![Pratinjau 3D-Tools Ubah PNG Menjadi 3D](docs/preview.jpg)
 
-## Features
+## Fitur
 
-- Upload PNG, JPG, or WebP images up to 15 MB.
-- Detect the image silhouette and create extruded 3D geometry.
-- Optionally remove a solid background connected to the image edges.
-- Adjust transparency threshold, model depth, bevel, and side color.
-- Inspect the result in an interactive Three.js viewport: orbit, zoom, and reset the view.
-- See approximate triangle count, model dimensions, and separate silhouette count.
-- Export as **GLB** with the image texture or **STL** for geometry-only workflows.
-- Use without an account or API key. Image processing and export stay in the browser.
+- Mengunggah gambar PNG, JPG, atau WebP berukuran maksimal 15 MB.
+- Mendeteksi siluet gambar, lalu membentuknya menjadi geometri 3D.
+- Menghapus latar belakang polos yang tersambung ke tepi gambar (opsional).
+- Mengatur ambang transparansi, ketebalan model, bevel (kemiringan tepi), dan warna sisi.
+- Melihat hasil di tampilan 3D interaktif (Three.js): putar, perbesar, dan kembalikan ke posisi awal.
+- Menampilkan perkiraan jumlah segitiga, dimensi model, dan jumlah siluet yang terpisah.
+- Mengekspor ke **GLB** beserta tekstur gambar, atau ke **STL** jika hanya memerlukan bentuknya.
+- Bisa dipakai tanpa akun atau API key. Pemrosesan gambar dan ekspor dilakukan di browser.
 
-## Preview and usage
+## Cara menggunakan
 
-1. Open the deployed page or run the app locally.
-2. Choose a PNG, JPG, or WebP file, or drop it into the preview area.
-3. For a clean outline, use a transparent image. The optional edge-background removal works best with a plain, uniform background.
-4. Adjust transparency threshold, extrusion depth, bevel, or side color. The preview rebuilds as settings change.
-5. Drag in the viewport to rotate and scroll to zoom.
-6. Choose GLB or STL, then select **Unduh model**.
+1. Buka halaman yang sudah di-deploy, atau jalankan aplikasi di komputer Anda.
+2. Pilih berkas PNG, JPG, atau WebP, atau seret berkas ke area pratinjau.
+3. Gunakan gambar transparan agar garis luarnya rapi. Penghapusan latar belakang bekerja paling baik pada latar yang polos dan seragam.
+4. Atur ambang transparansi, ketebalan, bevel, atau warna sisi. Pratinjau diperbarui setiap kali pengaturan diubah.
+5. Seret tampilan 3D untuk memutar model, dan gulir untuk memperbesar atau memperkecil.
+6. Pilih GLB atau STL, lalu klik **Unduh model**.
 
-GLB includes the image texture. STL stores geometry only and is intended for workflows that do not require color or texture.
+GLB menyertakan tekstur gambar. STL hanya menyimpan bentuk, cocok untuk kebutuhan yang tidak memerlukan warna atau tekstur.
 
-## Run locally
+## Menjalankan di komputer sendiri
 
-Requirements: Node.js 20 or newer and npm.
+Anda memerlukan Node.js 20 atau lebih baru dan npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create a production build:
+Buka URL lokal yang ditampilkan oleh Vite. Untuk membuat dan mencoba versi produksi:
 
 ```sh
 npm run build
@@ -44,31 +44,31 @@ npm run preview
 
 ## Deployment
 
-The app is a static site. It can be hosted on GitHub Pages, Cloudflare Pages, Netlify, Vercel, or any static web host:
+Aplikasi ini berupa situs statis, sehingga bisa di-hosting di GitHub Pages, Cloudflare Pages, Netlify, Vercel, atau layanan hosting statis lainnya.
 
-- **GitHub Pages:** the included workflow builds and publishes the `dist` directory on pushes to `main`. In repository settings, choose **Pages → Build and deployment → GitHub Actions**.
-- **Other static hosts:** connect this repository and use `npm ci` as the install command and `npm run build` as the build command. Set the publish/output directory to `dist`.
-- **Custom website:** serve the generated `dist` files from a subpath or static asset host. Set `BASE_PATH` at build time when the host needs a specific asset base path.
+- **GitHub Pages:** workflow yang tersedia akan membangun dan menerbitkan folder `dist` setiap kali ada push ke `main`. Di pengaturan repositori, pilih **Pages → Build and deployment → GitHub Actions**.
+- **Hosting statis lain:** hubungkan repositori ini, gunakan `npm ci` sebagai perintah instalasi dan `npm run build` sebagai perintah build. Atur folder output ke `dist`.
+- **Situs web sendiri:** sajikan isi folder `dist` dari subpath atau layanan aset statis. Jika hosting memerlukan lokasi aset tertentu, atur `BASE_PATH` saat build.
 
-No server process, database, paid service, secret, or environment token is required for conversion.
+Konversi tidak memerlukan proses server, database, layanan berbayar, secret, atau token environment.
 
-## Configuration
+## Konfigurasi
 
-`config.js` contains the upload-size limit, image and contour resolutions, edge background tolerance, and alpha threshold. These are safe client-side limits; no credentials belong in this project.
+Berkas `config.js` berisi batas ukuran unggahan, resolusi gambar dan kontur, toleransi latar belakang di tepi gambar, serta ambang alpha. Semua pengaturan ini berlaku di sisi klien dan aman dilihat publik. Jangan menyimpan kredensial apa pun di proyek ini.
 
-## Privacy and limitations
+## Privasi dan keterbatasan
 
-- The selected image is processed in the browser and is not uploaded by this app.
-- GLB texture maps are generated from the uploaded image. Keep the source image rights in mind before sharing the model.
-- Automatic background removal only removes a similar color connected to the image border; it is not an AI segmentation tool.
-- Small details can be simplified by the silhouette sampling resolution. Use a high-contrast image with a clear outline for best results.
-- STL does not support the original image texture.
+- Gambar yang dipilih diproses di browser dan tidak diunggah oleh aplikasi ini.
+- Tekstur GLB dibuat dari gambar yang Anda unggah. Perhatikan hak atas gambar tersebut sebelum membagikan modelnya.
+- Penghapusan latar belakang otomatis hanya menghapus warna serupa yang tersambung ke tepi gambar. Fitur ini bukan segmentasi berbasis AI.
+- Detail kecil bisa menjadi lebih sederhana karena keterbatasan resolusi saat siluet dibaca. Untuk hasil terbaik, gunakan gambar berkontras tinggi dengan garis luar yang jelas.
+- STL tidak mendukung tekstur gambar asli.
 
-## Non-commercial terms
+## Ketentuan nonkomersial
 
-This project is for **non-commercial use only**. Do not sell, sublicense, or bundle the source code, the app, or modified versions for sale. See [LICENSE](./LICENSE). The preview image is provided for project documentation and is not a license to resell the pictured design or any generated model.
+Proyek ini **hanya untuk penggunaan nonkomersial**. Dilarang menjual, memberikan sublisensi, atau menyertakan kode sumber, aplikasi, maupun versi modifikasinya dalam paket yang dijual. Lihat [LICENSE](./LICENSE). Gambar pratinjau disediakan untuk dokumentasi proyek dan tidak memberikan izin untuk menjual kembali desain di dalamnya atau model apa pun yang dihasilkan.
 
-## Tests
+## Pengujian
 
 ```sh
 npm test
